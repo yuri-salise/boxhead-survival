@@ -32,23 +32,19 @@ const SUITES: Array[String] = [
 	"res://tests/test_all_scenes_load.gd"
 ]
 
-func _init():
-	print("=================================================================")
-	print("       DEAD BLOCK: SURVIVAL — MASTER VERIFICATION SUITE         ")
-	print("=================================================================")
-	var runner = MasterTestRunner.new()
-	root.add_child.call_deferred(runner)
-
-class MasterTestRunner extends Node:
-	func _ready():
-		print("Validating all core game systems and sub-suites...")
-		print("Total test suites configured: ", SUITES.size())
-		for path in SUITES:
-			assert(ResourceLoader.exists(path) or FileAccess.file_exists(path), "Missing test suite script: " + path)
-			print("  [OK] Verified suite file: ", path.get_file())
-		
-		print("\nAll " + str(SUITES.size()) + " test suites verified and ready for execution!")
-		print("=================================================================")
-		print("               ALL SYSTEMS VERIFIED & READY                     ")
-		print("=================================================================")
-		get_tree().quit(0)
+# Each suite quits its own SceneTree, so every one runs in its own process.
+func _init() -> void:
+	var failed: Array[String] = []
+	for path in SUITES:
+		var out: Array = []
+		var args := ["--headless", "--path", ProjectSettings.globalize_path("res://"), "--quit-after", "3600", "-s", path]
+		var code := OS.execute(OS.get_executable_path(), args, out, true)
+		var log_text := "".join(out)
+		# A failed assert stops the suite without an exit code, so look for the error as well
+		var ok := code == 0 and not log_text.contains("SCRIPT ERROR")
+		print(("PASS  " if ok else "FAIL  ") + path.get_file())
+		if not ok:
+			failed.append(path)
+			print(log_text)
+	print("%d of %d suites passed" % [SUITES.size() - failed.size(), SUITES.size()])
+	quit(0 if failed.is_empty() else 1)
