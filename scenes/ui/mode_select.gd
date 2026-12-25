@@ -19,6 +19,10 @@ func _ready() -> void:
 		survival_button.pressed.connect(_on_survival_pressed)
 	if coop_button:
 		coop_button.pressed.connect(_on_coop_pressed)
+		# Browsers cannot host or join over UDP
+		if OS.has_feature("web"):
+			coop_button.disabled = true
+			coop_button.text = "SQUAD CO-OP: ANDROID AND PC ONLY"
 	if back_button:
 		back_button.pressed.connect(_on_back_pressed)
 	
