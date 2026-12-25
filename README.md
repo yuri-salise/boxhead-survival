@@ -26,7 +26,7 @@
   </p>
 
   <p>
-    <img src="https://img.shields.io/badge/Godot_Test_Suites-28_configured-brightgreen?style=flat-square" alt="Tests" />
+    <img src="https://img.shields.io/badge/Godot_Test_Suites-29-brightgreen?style=flat-square" alt="Tests" />
     <img src="https://img.shields.io/badge/Renderer-GL_Compatibility_(GLES3)-blue?style=flat-square" alt="Renderer" />
     <img src="https://img.shields.io/badge/Networking-Host--Authoritative_ENet_%2B_Nakama-orange?style=flat-square" alt="Networking" />
     <img src="https://img.shields.io/badge/Playtest_Rating-4.86_%2F_5.00_(N%3D12)-yellow?style=flat-square" alt="Playtest" />
@@ -58,7 +58,7 @@
 - [Offline and Online Modes (Multiplayer Architecture)](#offline-and-online-modes-multiplayer-architecture)
 - [Automated CI/CD Pipeline and Docker Microservice](#automated-cicd-pipeline-and-docker-microservice)
 - [Playtest Results (Empirical Evaluation)](#playtest-results-empirical-evaluation)
-- [Automated Test Suite (28 Headless Suites)](#automated-test-suite-28-headless-suites)
+- [Automated Test Suite (29 Headless Suites)](#automated-test-suite-29-headless-suites)
 - [Download (v1.0 Release APK)](#download-v10-release-apk)
 - [How to Build (Installation & Development Guide)](#how-to-build-installation--development-guide)
 - [Secrets and Nakama Configuration](#secrets-and-nakama-configuration)
@@ -90,7 +90,7 @@ The game was engineered to solve fundamental mobile networking and gameplay chal
 
 | Tactical Main Menu &amp; Sector Dispatch | In-Game Twin-Stick Combat &amp; Night Fog |
 | :---: | :---: |
-| <img src="docs/screenshots/screenshot_menu.png" alt="Main Menu Screen" width="480" /> | <img src="docs/screenshots/screenshot_gameplay.png" alt="In-Game Combat Screen" width="480" /> |
+| <img src="docs/screenshots/menu.jpg" alt="Main menu with sector dispatch, co-op and settings" width="480" /> | <img src="docs/screenshots/last-light.jpg" alt="Sector five at night, floodlights and flashlights over the plaza" width="480" /> |
 | *Sector dispatch, local campaign settings, audio config, and records* | *Dynamic flashlight cone, walker swarms, HUD touch controls, and acid pools* |
 
 <br />
@@ -345,9 +345,9 @@ Structured playtest evaluation was conducted using a 3-device physical Phone Tes
 
 ---
 
-## Automated Test Suite (28 Headless Suites)
+## Automated Test Suite (29 Headless Suites)
 
-The codebase includes **28 Godot headless test suites** plus **1 Node.js CI test suite**, verifying 100% of functional requirements:
+The codebase includes **29 Godot headless test suites** plus **1 Node.js test suite** for the companion service. The runner starts every suite in its own process and fails if any assertion fails:
 
 ```powershell
 # Execute the Master Godot Test Runner headlessly
@@ -404,7 +404,7 @@ Godot_v4.7.2-stable_win64_console.exe --headless --path . -s res://tests/run_all
 ### 1. Running Locally in the Godot Editor
 ```bash
 # Clone the repository
-git clone https://github.com/your-username/boxhead-survival.git
+git clone https://github.com/yuri-salise/boxhead-survival.git
 cd boxhead-survival
 
 # Launch Godot editor targeting the project
@@ -477,7 +477,7 @@ boxhead-survival/
 ├── scripts/                   # Core GDScript gameplay controllers and AI logic
 ├── src/                       # Node.js 24 Express CI/CD server and matchmaking API
 ├── test/                      # Node.js automated test suites
-├── tests/                     # 28 headless Godot verification suites
+├── tests/                     # 29 headless Godot verification suites
 ├── .github/workflows/         # Production GitHub Actions CI/CD pipeline
 ├── compose.yaml               # Docker Compose service definition
 ├── Dockerfile                 # Production multi-stage container build

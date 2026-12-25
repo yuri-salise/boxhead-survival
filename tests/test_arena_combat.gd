@@ -10,6 +10,8 @@ func _init():
 class ArenaCombatTestRunner extends Node2D:
 	func _ready():
 		print("Testing Upgraded Phase 1 Arena Combat, Special Infected, Weapons, Dash, Blood & Pause Menu...")
+		# With the AI squadmate a defeated player is downed, not dead. This suite covers the solo defeat.
+		get_node("/root/GameState").ai_companion_enabled = false
 		var level_scene = load("res://scenes/levels/level_01.tscn")
 		assert(level_scene != null, "Failed to load level_01.tscn")
 		
